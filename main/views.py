@@ -1,32 +1,61 @@
+from django.contrib.auth import views as auth_views
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Task
 from .forms import TaskForm
 
 
+def sign_up(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("login")
+    else:
+        form = UserCreationForm()
+
+    return render(request, "sign_up.html", {"form": form})
+
+
+class LoginView(auth_views.LoginView):
+    template_name = "login.html"
+
+
+class LogoutView(auth_views.LogoutView):
+    pass
+
+
+@login_required
 def home(request):
-    tasks = Task.objects.all()
+    tasks = Task.objects.filter(owner=request.user)
     form = TaskForm()
 
     if request.method == "POST":
         form = TaskForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            task = form.save(commit=False)
+            task.owner = request.user
+            task.save()
             return redirect("home")
 
     return render(request, "home.html", {"tasks": tasks, "form": form})
 
 
+@login_required
 def complete_task(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
+    task = get_object_or_404(Task, id=task_id, owner=request.user)
     task.completed = not task.completed
     task.save()
 
     return redirect("home")
 
 
+@login_required
 def delete_task(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
+    task = get_object_or_404(Task, id=task_id, owner=request.user)
     task.delete()
 
     return redirect("home")

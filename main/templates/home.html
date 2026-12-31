@@ -7,6 +7,12 @@
 <body>
     <h1>ToDo list</h1>
 
+    <p>Logged in as {{ request.user.username }}</p>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+
     <h2>Add a new task</h2>
 
     <form method="POST">
