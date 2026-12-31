@@ -4,6 +4,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Task
 from .forms import TaskForm
+from django.views.decorators.csrf import csrf_exempt
 
 
 def sign_up(request):
@@ -27,6 +28,7 @@ class LogoutView(auth_views.LogoutView):
     pass
 
 
+@csrf_exempt
 @login_required
 def home(request):
     tasks = Task.objects.filter(owner=request.user)
