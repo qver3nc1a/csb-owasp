@@ -28,7 +28,7 @@ class LogoutView(auth_views.LogoutView):
     pass
 
 
-@csrf_exempt
+@csrf_exempt  # comment out to fix csrf
 @login_required
 def home(request):
     tasks = Task.objects.filter(owner=request.user)
@@ -48,7 +48,9 @@ def home(request):
 
 @login_required
 def complete_task(request, task_id):
-    task = get_object_or_404(Task, id=task_id, owner=request.user)
+    task = get_object_or_404(
+        Task, id=task_id
+    )  # add owner=request.user to fix broken access control
     task.completed = not task.completed
     task.save()
 
@@ -57,7 +59,9 @@ def complete_task(request, task_id):
 
 @login_required
 def delete_task(request, task_id):
-    task = get_object_or_404(Task, id=task_id, owner=request.user)
+    task = get_object_or_404(
+        Task, id=task_id, owner=request.user
+    )  # add owner=request.user to fix broken access control
     task.delete()
 
     return redirect("home")
