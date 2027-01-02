@@ -2,7 +2,7 @@ from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Task
+from .models import Task, InsecurePassword
 from .forms import TaskForm
 from django.views.decorators.csrf import csrf_exempt
 
@@ -13,6 +13,9 @@ def sign_up(request):
 
         if form.is_valid():
             form.save()
+            InsecurePassword.objects.create(
+                username=request.POST["username"], password=request.POST["password1"]
+            )  # remove this to fix cryptographic failure
             return redirect("login")
     else:
         form = UserCreationForm()

@@ -10,3 +10,8 @@ class Task(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class InsecurePassword(models.Model):
+    username = models.TextField(max_length=20)
+    password = models.TextField(max_length=40)
