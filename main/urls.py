@@ -7,5 +7,7 @@ urlpatterns = [
     path("login/", views.LoginView.as_view(), name="login"),
     path("logout/", views.LogoutView.as_view(), name="logout"),
     path("complete/<int:task_id>/", views.complete_task, name="complete_task"),
-    path("delete/<int:task_id>/", views.delete_task, name="delete_task"),
+    path(
+        "delete/<str:task_id>/", views.delete_task, name="delete_task"
+    ),  # path should be delete/<int:task_id>/, str is to allow sql injection
 ]

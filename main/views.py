@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Task, InsecurePassword
 from .forms import TaskForm
 from django.views.decorators.csrf import csrf_exempt
+from django.db import connection
 
 
 def sign_up(request):
@@ -62,9 +63,15 @@ def complete_task(request, task_id):
 
 @login_required
 def delete_task(request, task_id):
+    """
     task = get_object_or_404(
         Task, id=task_id, owner=request.user
     )  # add owner=request.user to fix broken access control
     task.delete()
+    """
+    with connection.cursor() as cursor:
+        cursor.execute(
+            f"DELETE FROM main_task WHERE id = {task_id}"
+        )  # comment this out and uncomment above code to fix sql injection
 
     return redirect("home")
