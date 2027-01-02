@@ -6,6 +6,7 @@ from .models import Task, InsecurePassword
 from .forms import TaskForm
 from django.views.decorators.csrf import csrf_exempt
 from django.db import connection
+from django_ratelimit.decorators import ratelimit
 
 
 def sign_up(request):
@@ -26,6 +27,13 @@ def sign_up(request):
 
 class LoginView(auth_views.LoginView):
     template_name = "login.html"
+
+
+"""
+@ratelimit(key="ip", rate="5/m", block=True)
+def login_view(request):
+    return LoginView.as_view()(request)
+"""  # uncomment to fix authentication failures
 
 
 class LogoutView(auth_views.LogoutView):

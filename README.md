@@ -16,6 +16,7 @@ Run the following commands:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install django
-python manage.py migrate
-python manage.py runserver
+pip3 install django
+pip3 install django-ratelimit
+python3 manage.py migrate
+python3 manage.py runserver
